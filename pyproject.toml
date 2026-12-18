@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alparta-mcp"
+version = "0.1.0"
+description = "ALPARTA MCP server: auto parts data (search, crosses, applicability, offers, VIN) for AI agents"
+requires-python = ">=3.10"
+dependencies = ["mcp>=1.20,<2", "httpx>=0.27", "uvicorn>=0.30"]
+
+[project.scripts]
+alparta-mcp = "alparta_mcp.server:main"
+
+[tool.setuptools]
+packages = ["alparta_mcp"]
