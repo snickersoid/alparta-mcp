@@ -69,4 +69,5 @@ Code: `alparta_mcp/` (`core.py` - REST calls and endpoint table, `server.py` - t
 Self-hosting: run `alparta-mcp` behind a reverse proxy. Smoke test: `python tests/smoke.py <url> <key>`.
 
 ## License
-All rights reserved, see [LICENSE](LICENSE).
+
+Apache License 2.0 - see [LICENSE](LICENSE).
