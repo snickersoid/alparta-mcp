@@ -1,0 +1,21 @@
+# Smithery: local (stdio) launch of the ALPARTA MCP package.
+# The hosted endpoint https://mcp.alparta.ru/mcp can instead be added on smithery.ai as an external (URL) server.
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required: [alpartaApiKey]
+    properties:
+      alpartaApiKey:
+        type: string
+        description: "ALPARTA API key (ak_live_...). Get one at https://alparta.ru/api/"
+      baseUrl:
+        type: string
+        default: "https://api.alparta.ru/v1"
+        description: "REST API base URL"
+  commandFunction: |-
+    (config) => ({
+      command: 'alparta-mcp',
+      args: ['--stdio'],
+      env: { ALPARTA_API_KEY: config.alpartaApiKey, ALPARTA_API_BASE: config.baseUrl }
+    })

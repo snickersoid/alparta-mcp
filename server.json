@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.snickersoid/alparta-mcp",
+  "description": "Auto parts data for AI agents: part search, OEM and aftermarket crosses, brands, vehicles, VIN decoding.",
+  "title": "ALPARTA Auto Parts Data",
+  "version": "0.1.0",
+  "websiteUrl": "https://alparta.com",
+  "repository": { "url": "https://github.com/snickersoid/alparta-mcp", "source": "github" },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.alparta.ru/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer token with your ALPARTA API key (ak_live_...). Get one at https://alparta.ru/api/",
+          "isRequired": true,
+          "isSecret": true,
+          "value": "Bearer {api_key}",
+          "variables": { "api_key": { "description": "ALPARTA API key", "isRequired": true, "isSecret": true } }
+        }
+      ]
+    }
+  ]
+}
