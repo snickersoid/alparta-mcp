@@ -2,7 +2,7 @@
   "mcpServers": {
     "alparta": {
       "command": "uvx",
-      "args": ["--from", "https://mcp.alparta.ru/dist/alparta_mcp-0.1.0-py3-none-any.whl", "alparta-mcp"],
+      "args": ["--from", "https://mcp.alparta.com/dist/alparta_mcp-0.1.0-py3-none-any.whl", "alparta-mcp"],
       "env": { "ALPARTA_API_KEY": "ak_live_XXXX" }
     }
   }

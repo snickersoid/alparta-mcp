@@ -1,4 +1,4 @@
-"""ALPARTA MCP server. HTTP (streamable, https://mcp.alparta.ru/mcp) and stdio (alparta-mcp)."""
+"""ALPARTA MCP server. HTTP (streamable, https://mcp.alparta.com/mcp) and stdio (alparta-mcp)."""
 import os
 import sys
 import time
@@ -20,14 +20,14 @@ INSTRUCTIONS = (
     "get_usage покажет остаток."
 )
 
-_args = os.environ.get("ALPARTA_MCP_HOSTS", "mcp.alparta.ru,mcp.alparta.ru:443,127.0.0.1:*,localhost:*").split(",")
+_args = os.environ.get("ALPARTA_MCP_HOSTS", "mcp.alparta.com,mcp.alparta.com:443,127.0.0.1:*,localhost:*").split(",")
 mcp = FastMCP(
     "alparta", instructions=INSTRUCTIONS, host="127.0.0.1",
     port=int(os.environ.get("ALPARTA_MCP_PORT", "3520")), streamable_http_path="/mcp",
     stateless_http=True, json_response=True,
     transport_security=TransportSecuritySettings(
         enable_dns_rebinding_protection=True, allowed_hosts=_args,
-        allowed_origins=["https://mcp.alparta.ru", "https://alparta.ru", "http://127.0.0.1:*", "http://localhost:*"]))
+        allowed_origins=["https://mcp.alparta.com", "https://alparta.com", "https://alparta.ru", "http://127.0.0.1:*", "http://localhost:*"]))
 
 
 def tool(fn):
@@ -181,9 +181,9 @@ async def get_usage() -> dict:
 @mcp.resource("alparta://about")
 def about() -> str:
     """About ALPARTA MCP and billing / О сервисе и оплате"""
-    return ("ALPARTA MCP: auto parts data for AI agents. Docs: https://alparta.ru/api/ · https://mcp.alparta.ru/docs\n"
-            "Plans/keys: https://alparta.ru/api/ . decode_vin is always paid.\n"
-            "ALPARTA MCP: данные по автозапчастям для ИИ-агентов. Тарифы и ключи: https://alparta.ru/api/")
+    return ("ALPARTA MCP: auto parts data for AI agents. Docs: https://alparta.com/api · https://mcp.alparta.com/docs\n"
+            "Plans/keys: https://app.alparta.com/cabinet . decode_vin is always paid.\n"
+            "ALPARTA MCP: данные по автозапчастям для ИИ-агентов. Тарифы и ключи: https://app.alparta.com/cabinet")
 
 
 @mcp.prompt()
@@ -219,7 +219,7 @@ class Auth:
             await send({"type": "http.response.start", "status": 200, "headers": [(b"content-type", b"application/json")]})
             return await send({"type": "http.response.body", "body": body})
         if not tok:
-            body = b'{"error":"unauthorized","hint":"Authorization: Bearer $API_KEY (get a key: https://alparta.ru/api/)"}'
+            body = b'{"error":"unauthorized","hint":"Authorization: Bearer $API_KEY (get a key: https://app.alparta.com/cabinet)"}'
             await send({"type": "http.response.start", "status": 401, "headers": [
                 (b"content-type", b"application/json"), (b"www-authenticate", b"Bearer"), (b"cache-control", b"no-store")]})
             return await send({"type": "http.response.body", "body": body})
@@ -234,7 +234,7 @@ def main():
     if "--stdio" in sys.argv or os.environ.get("ALPARTA_MCP_TRANSPORT") == "stdio":
         os.environ["ALPARTA_MCP_TRANSPORT"] = "stdio"
         if not os.environ.get("ALPARTA_API_KEY"):
-            print("ALPARTA_API_KEY is not set / не задан ALPARTA_API_KEY (https://alparta.ru/api/)", file=sys.stderr)
+            print("ALPARTA_API_KEY is not set / не задан ALPARTA_API_KEY (https://app.alparta.com/cabinet)", file=sys.stderr)
         mcp.run("stdio")
     else:
         import uvicorn

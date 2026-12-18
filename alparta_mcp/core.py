@@ -1,4 +1,4 @@
-"""ALPARTA MCP: thin layer over the REST API (https://api.alparta.ru/v1).
+"""ALPARTA MCP: thin layer over the REST API (https://api.alparta.com/v1).
 The MCP server never touches databases directly: every tool call is one REST request with the caller's key
 (shared metering, limits and plans). Endpoints are kept in the EP table: one place to edit when the contract changes.
 ALPARTA MCP: thin wrapper over the REST API; every tool call = one REST request with the caller's key."""
@@ -9,7 +9,7 @@ import os
 import httpx
 from urllib.parse import quote
 
-API_BASE = os.environ.get("ALPARTA_API_BASE", "https://api.alparta.ru/v1").rstrip("/")
+API_BASE = os.environ.get("ALPARTA_API_BASE", "https://api.alparta.com/v1").rstrip("/")
 VERSION = "0.2.0"
 
 # key of the current request (HTTP mode: Authorization header; stdio: ALPARTA_API_KEY)
@@ -34,13 +34,13 @@ EP = {
 }
 
 ERRORS_RU = {
-    401: "Неверный или отсутствующий ключ ALPARTA API. Получите ключ на https://alparta.ru/api/ и передайте как Bearer.",
-    402: "Недостаточно баланса/квоты для платного запроса (VIN-расшифровка всегда платная). Пополните баланс: https://alparta.ru/api/",
-    403: "Forbidden for this key or plan / Доступ запрещён для этого ключа или тарифа. MCP is available on the Pro plan and above / MCP доступен на тарифе Pro и выше (https://alparta.ru/api/).",
+    401: "Неверный или отсутствующий ключ ALPARTA API. Получите ключ на https://app.alparta.com/cabinet и передайте как Bearer.",
+    402: "Недостаточно баланса/квоты для платного запроса (VIN-расшифровка всегда платная). Пополните баланс: https://alparta.com/api",
+    403: "Forbidden for this key or plan / Доступ запрещён для этого ключа или тарифа. MCP is available on the Pro plan and above / MCP доступен на тарифе Pro и выше (https://app.alparta.com/cabinet).",
     404: "Не найдено.",
     422: "Некорректные параметры запроса.",
     501: "Endpoint not enabled yet / Эндпоинт пока выключен.",
-    429: "Превышен лимит запросов (дневная квота или частота). Повторите позже или смените тариф: https://alparta.ru/api/",
+    429: "Превышен лимит запросов (дневная квота или частота). Повторите позже или смените тариф: https://alparta.com/api",
 }
 
 

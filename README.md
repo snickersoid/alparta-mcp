@@ -3,7 +3,7 @@
 # ALPARTA MCP
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
-[![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-19a7ff)](https://mcp.alparta.ru/docs)
+[![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-19a7ff)](https://mcp.alparta.com/docs)
 [![Python](https://img.shields.io/badge/python-%E2%89%A53.10-3776ab)](pyproject.toml)
 [![REST API](https://img.shields.io/badge/REST%20API-alparta--api-6ba539)](https://github.com/snickersoid/alparta-api)
 
@@ -13,11 +13,11 @@ MCP server for [ALPARTA](https://alparta.com) auto-parts data, for AI agents (Cl
 
 ## Quickstart (one minute)
 
-1. Get a key: https://alparta.ru/api/ (MCP is included from the Pro plan).
+1. Get a key: https://app.alparta.com/cabinet (MCP is included from the Pro plan).
 2. Add the server to your client, for example Claude Code:
 
 ```
-claude mcp add --transport http alparta https://mcp.alparta.ru/mcp --header "Authorization: Bearer ak_live_XXXX"
+claude mcp add --transport http alparta https://mcp.alparta.com/mcp --header "Authorization: Bearer ak_live_XXXX"
 ```
 
 3. Ask: "Find analogs for 04465-02220 and group them by brand."
@@ -25,10 +25,10 @@ claude mcp add --transport http alparta https://mcp.alparta.ru/mcp --header "Aut
 Cursor, VS Code, Claude Desktop and others: see [Connect](#connect-replace-ak_live_xxxx-with-your-key) and [examples/](examples/).
 Fitment included: which vehicles a part fits, vehicle search and parts for a vehicle (4 extra tools, 13 in total).
 
-[alparta.com](https://alparta.com) | [REST API](https://github.com/snickersoid/alparta-api) | [API docs](https://api.alparta.ru/docs) | [MCP docs](https://mcp.alparta.ru/docs)
+[alparta.com](https://alparta.com) | [REST API](https://github.com/snickersoid/alparta-api) | [API docs](https://api.alparta.com/docs) | [MCP docs](https://mcp.alparta.com/docs)
 
-- Endpoint: `https://mcp.alparta.ru/mcp` (Streamable HTTP), auth `Authorization: Bearer $API_KEY`
-- Keys and plans: https://alparta.ru/api/ (the key is shared with the REST API `https://api.alparta.ru/v1`, quota is shared)
+- Endpoint: `https://mcp.alparta.com/mcp` (Streamable HTTP), auth `Authorization: Bearer $API_KEY`
+- Keys and plans: https://app.alparta.com/cabinet (the key is shared with the REST API `https://api.alparta.com/v1`, quota is shared)
 - MCP is available on the Pro plan and above (Free/Start get 403). One tool call = 1 quota unit. `decode_vin` is always paid (charged to the balance).
 
 ## Tools
@@ -55,40 +55,40 @@ Errors: 401 no key, 402 no balance, 403 MCP needs Pro or above, 429 rate limit; 
 
 ### Claude Code
 ```
-claude mcp add --transport http alparta https://mcp.alparta.ru/mcp --header "Authorization: Bearer $API_KEY"
+claude mcp add --transport http alparta https://mcp.alparta.com/mcp --header "Authorization: Bearer $API_KEY"
 ```
 
 ### Cursor  (~/.cursor/mcp.json or .cursor/mcp.json)
 ```json
-{ "mcpServers": { "alparta": { "url": "https://mcp.alparta.ru/mcp", "headers": { "Authorization": "Bearer $API_KEY" } } } }
+{ "mcpServers": { "alparta": { "url": "https://mcp.alparta.com/mcp", "headers": { "Authorization": "Bearer $API_KEY" } } } }
 ```
 
 ### VS Code  (.vscode/mcp.json)
 ```json
-{ "servers": { "alparta": { "type": "http", "url": "https://mcp.alparta.ru/mcp", "headers": { "Authorization": "Bearer $API_KEY" } } } }
+{ "servers": { "alparta": { "type": "http", "url": "https://mcp.alparta.com/mcp", "headers": { "Authorization": "Bearer $API_KEY" } } } }
 ```
 
 ### Claude Desktop  (claude_desktop_config.json, via a local stdio bridge)
 ```json
 { "mcpServers": { "alparta": { "command": "uvx",
-  "args": ["--from", "https://mcp.alparta.ru/dist/alparta_mcp-0.1.0-py3-none-any.whl", "alparta-mcp"],
+  "args": ["--from", "https://mcp.alparta.com/dist/alparta_mcp-0.1.0-py3-none-any.whl", "alparta-mcp"],
   "env": { "ALPARTA_API_KEY": "ak_live_XXXX" } } } }
 ```
-The same works in any stdio client (Cursor, Cline, Windsurf, Zed). Without Python: `"command": "npx", "args": ["-y","mcp-remote","https://mcp.alparta.ru/mcp","--header","Authorization:${AUTH}"], "env": {"AUTH": "Bearer $API_KEY"}`.
+The same works in any stdio client (Cursor, Cline, Windsurf, Zed). Without Python: `"command": "npx", "args": ["-y","mcp-remote","https://mcp.alparta.com/mcp","--header","Authorization:${AUTH}"], "env": {"AUTH": "Bearer $API_KEY"}`.
 
 ### ChatGPT / OpenAI
 Custom connectors in the ChatGPT UI cannot send an arbitrary Bearer header. Use the OpenAI Responses API:
 ```python
 client.responses.create(model="gpt-5", input="find analogs for 04465-02220",
-  tools=[{"type":"mcp","server_label":"alparta","server_url":"https://mcp.alparta.ru/mcp",
+  tools=[{"type":"mcp","server_label":"alparta","server_url":"https://mcp.alparta.com/mcp",
           "authorization":"ak_live_XXXX","require_approval":"never"}])
 ```
 (OAuth for the ChatGPT UI is planned.)
 
 ### Local stdio
 ```
-ALPARTA_API_KEY=ak_live_XXXX uvx --from https://mcp.alparta.ru/dist/alparta_mcp-0.1.0-py3-none-any.whl alparta-mcp
-# or: pip install https://mcp.alparta.ru/dist/alparta_mcp-0.1.0-py3-none-any.whl && alparta-mcp --stdio
+ALPARTA_API_KEY=ak_live_XXXX uvx --from https://mcp.alparta.com/dist/alparta_mcp-0.1.0-py3-none-any.whl alparta-mcp
+# or: pip install https://mcp.alparta.com/dist/alparta_mcp-0.1.0-py3-none-any.whl && alparta-mcp --stdio
 ```
 (PyPI/npm packages will be published separately; until then install from the link above.)
 

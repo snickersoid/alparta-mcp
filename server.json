@@ -12,11 +12,11 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://mcp.alparta.ru/mcp",
+      "url": "https://mcp.alparta.com/mcp",
       "headers": [
         {
           "name": "Authorization",
-          "description": "Bearer token with your ALPARTA API key (ak_live_...). Get one at https://alparta.ru/api/",
+          "description": "Bearer token with your ALPARTA API key (ak_live_...). Get one at https://app.alparta.com/cabinet",
           "isRequired": true,
           "isSecret": true,
           "value": "Bearer {api_key}",

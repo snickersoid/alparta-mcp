@@ -5,7 +5,7 @@
   "servers": {
     "alparta": {
       "type": "http",
-      "url": "https://mcp.alparta.ru/mcp",
+      "url": "https://mcp.alparta.com/mcp",
       "headers": { "Authorization": "Bearer ${input:alparta-key}" }
     }
   }

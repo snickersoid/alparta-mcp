@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "alparta": {
-      "url": "https://mcp.alparta.ru/mcp",
+      "url": "https://mcp.alparta.com/mcp",
       "headers": { "Authorization": "Bearer ak_live_XXXX" }
     }
   }
