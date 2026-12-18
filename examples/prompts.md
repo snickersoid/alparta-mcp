@@ -7,3 +7,6 @@
 - How much of my monthly quota is left? (uses `get_usage`)
 
 Tip: ask for a table, the tools return structured results the model can format.
+
+- Which vehicles does Bosch 0986452044 fit? Group the answer by make.
+- Find a 2005 Toyota Corolla, then list the filters that fit it.

@@ -10,7 +10,7 @@ import httpx
 from urllib.parse import quote
 
 API_BASE = os.environ.get("ALPARTA_API_BASE", "https://api.alparta.ru/v1").rstrip("/")
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 # key of the current request (HTTP mode: Authorization header; stdio: ALPARTA_API_KEY)
 API_KEY = contextvars.ContextVar("alparta_api_key", default=None)
@@ -20,7 +20,10 @@ EP = {
     "search_parts": ("GET", "/search"),
     "get_part": ("GET", "/parts/{brand}/{number}"),
     "get_crosses": ("GET", "/parts/{brand}/{number}/crosses"),
-    "get_applicability": ("GET", "/parts/{brand}/{number}/applicability"),   # currently 501 in the API (feature flag)
+    "get_applicability": ("GET", "/parts/{brand}/{number}/applicability"),
+    "search_vehicles": ("GET", "/vehicles/search"),
+    "get_vehicle": ("GET", "/vehicles/{id}"),
+    "get_vehicle_parts": ("GET", "/vehicles/{id}/parts"),
     "get_offers": ("GET", "/parts/{brand}/{number}/offers"),                 # currently 501 in the API (feature flag)
     "list_brands": ("GET", "/brands"),
     "list_vehicles": ("GET", "/vehicles"),

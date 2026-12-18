@@ -7,7 +7,7 @@
 [![Python](https://img.shields.io/badge/python-%E2%89%A53.10-3776ab)](pyproject.toml)
 [![REST API](https://img.shields.io/badge/REST%20API-alparta--api-6ba539)](https://github.com/snickersoid/alparta-api)
 
-MCP server for [ALPARTA](https://alparta.com) auto-parts data, for AI agents (Claude, Cursor, VS Code, ChatGPT API and others): search parts by number, OEM and aftermarket crosses, brands, vehicles, VIN decoding. All data comes from ALPARTA.
+MCP server for [ALPARTA](https://alparta.com) auto-parts data, for AI agents (Claude, Cursor, VS Code, ChatGPT API and others): search parts by number, OEM and aftermarket crosses, part-to-vehicle fitment, vehicle search, brands, VIN decoding. All data comes from ALPARTA.
 
 ![ALPARTA demo](docs/assets/demo.gif)
 
@@ -23,7 +23,7 @@ claude mcp add --transport http alparta https://mcp.alparta.ru/mcp --header "Aut
 3. Ask: "Find analogs for 04465-02220 and group them by brand."
 
 Cursor, VS Code, Claude Desktop and others: see [Connect](#connect-replace-ak_live_xxxx-with-your-key) and [examples/](examples/).
-Part-to-vehicle applicability is coming soon.
+Fitment included: which vehicles a part fits, vehicle search and parts for a vehicle (4 extra tools, 13 in total).
 
 [alparta.com](https://alparta.com) | [REST API](https://github.com/snickersoid/alparta-api) | [API docs](https://api.alparta.ru/docs) | [MCP docs](https://mcp.alparta.ru/docs)
 
@@ -37,6 +37,10 @@ Part-to-vehicle applicability is coming soon.
 | search_parts | search by article number or keywords |
 | get_part | part details (brand, number) |
 | get_crosses | OEM and aftermarket crosses |
+| get_applicability | vehicles a part fits, with confidence |
+| search_vehicles | find vehicles by make, model, year, engine |
+| get_vehicle | one vehicle by ALPARTA id |
+| get_vehicle_parts | parts that fit a vehicle |
 | list_brands | brands |
 | list_vehicles | vehicle catalog |
 | decode_vin | VIN decoding, PAID |

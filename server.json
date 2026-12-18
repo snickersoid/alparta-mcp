@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.snickersoid/alparta-mcp",
-  "description": "Auto parts data for AI agents: part search, OEM and aftermarket crosses, brands, VIN decoding.",
+  "description": "Auto parts data for AI agents: part search, OEM and aftermarket crosses, part-to-vehicle fitment, vehicle search, brands, VIN decoding. 13 tools.",
   "title": "ALPARTA Auto Parts Data",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "websiteUrl": "https://alparta.com",
   "repository": {
     "url": "https://github.com/snickersoid/alparta-mcp",

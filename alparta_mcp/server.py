@@ -88,12 +88,35 @@ async def get_crosses(brand: str, number: str, kind: str = "all") -> dict:
     return await call("get_crosses", {"brand": brand, "number": number}, {"kind": kind})
 
 
-if os.environ.get("ALPARTA_MCP_ENABLE_APPLICABILITY") == "1":   # currently 501 in REST (not enabled)
+if os.environ.get("ALPARTA_MCP_ENABLE_APPLICABILITY") == "1":   # on when features.applicability is true in the REST API
     @mcp.tool()
     @tool
-    async def get_applicability(brand: str, number: str) -> dict:
-        """Vehicles the part fits (make/model/years). Применимость детали к автомобилям. 1 request unit."""
-        return await call("get_applicability", {"brand": brand, "number": number})
+    async def get_applicability(brand: str, number: str, make: str | None = None, model: str | None = None,
+                                year: int | None = None, vin: str | None = None, limit: int = 100) -> dict:
+        """Vehicles a part fits: make, model, generation, body, years, engine, fuel and a confidence score (0..1; 0.9+ means confirmed by several independent sources).
+        Optional filters make/model/year; vin keeps only entries matching the decoded vehicle (VIN decoding is billed separately). 1 request unit."""
+        return await call("get_applicability", {"brand": brand, "number": number},
+                          {"make": make, "model": model, "year": year, "vin": vin, "limit": limit})
+
+    @mcp.tool()
+    @tool
+    async def search_vehicles(make: str | None = None, model: str | None = None, year: int | None = None,
+                              engine: str | None = None, type: str | None = None, limit: int = 50, offset: int = 0) -> dict:
+        """Find vehicles in the ALPARTA vehicle database; returns ALPARTA vehicle ids for get_vehicle_parts. type: PC, CV, MC, ENG, AXLE (default PC). 1 request unit."""
+        return await call("search_vehicles", params={"make": make, "model": model, "year": year, "engine": engine,
+                                                     "type": type, "limit": limit, "offset": offset})
+
+    @mcp.tool()
+    @tool
+    async def get_vehicle(vehicle_id: int) -> dict:
+        """One vehicle by ALPARTA id (make, model, generation, body, years, engine, power, fuel). 1 request unit."""
+        return await call("get_vehicle", {"id": vehicle_id})
+
+    @mcp.tool()
+    @tool
+    async def get_vehicle_parts(vehicle_id: int, category: str | None = None, limit: int = 100, offset: int = 0, lang: str | None = None) -> dict:
+        """Parts that fit a vehicle (brand, number, name, category, confidence). Optional category filter, paginated; lang: en or ru. 1 request unit."""
+        return await call("get_vehicle_parts", {"id": vehicle_id}, {"category": category, "limit": limit, "offset": offset, "lang": lang})
 
 
 if os.environ.get("ALPARTA_MCP_ENABLE_OFFERS") == "1":   # live supplier prices: not exposed in the first version
