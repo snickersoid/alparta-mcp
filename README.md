@@ -1,6 +1,31 @@
+<p align="center"><img src="docs/assets/logo.png" width="96" alt="ALPARTA"></p>
+
 # ALPARTA MCP
 
-MCP server for [ALPARTA](https://alparta.ru) auto-parts data, for AI agents (Claude, Cursor, VS Code, ChatGPT API and others). All data comes from ALPARTA.
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
+[![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-19a7ff)](https://mcp.alparta.ru/docs)
+[![Python](https://img.shields.io/badge/python-%E2%89%A53.10-3776ab)](pyproject.toml)
+[![REST API](https://img.shields.io/badge/REST%20API-alparta--api-6ba539)](https://github.com/snickersoid/alparta-api)
+
+MCP server for [ALPARTA](https://alparta.com) auto-parts data, for AI agents (Claude, Cursor, VS Code, ChatGPT API and others): search parts by number, OEM and aftermarket crosses, brands, vehicles, VIN decoding. All data comes from ALPARTA.
+
+![ALPARTA demo](docs/assets/demo.gif)
+
+## Quickstart (one minute)
+
+1. Get a key: https://alparta.ru/api/ (MCP is included from the Pro plan).
+2. Add the server to your client, for example Claude Code:
+
+```
+claude mcp add --transport http alparta https://mcp.alparta.ru/mcp --header "Authorization: Bearer ak_live_XXXX"
+```
+
+3. Ask: "Find analogs for 04465-02220 and group them by brand."
+
+Cursor, VS Code, Claude Desktop and others: see [Connect](#connect-replace-ak_live_xxxx-with-your-key) and [examples/](examples/).
+Part-to-vehicle applicability is coming soon.
+
+[alparta.com](https://alparta.com) | [REST API](https://github.com/snickersoid/alparta-api) | [API docs](https://api.alparta.ru/docs) | [MCP docs](https://mcp.alparta.ru/docs)
 
 - Endpoint: `https://mcp.alparta.ru/mcp` (Streamable HTTP), auth `Authorization: Bearer $API_KEY`
 - Keys and plans: https://alparta.ru/api/ (the key is shared with the REST API `https://api.alparta.ru/v1`, quota is shared)

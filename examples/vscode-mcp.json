@@ -1,0 +1,12 @@
+{
+  "inputs": [
+    { "type": "promptString", "id": "alparta-key", "description": "ALPARTA API key (ak_live_...)", "password": true }
+  ],
+  "servers": {
+    "alparta": {
+      "type": "http",
+      "url": "https://mcp.alparta.ru/mcp",
+      "headers": { "Authorization": "Bearer ${input:alparta-key}" }
+    }
+  }
+}
