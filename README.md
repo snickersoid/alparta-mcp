@@ -5,11 +5,16 @@
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-19a7ff)](https://mcp.alparta.com/docs)
 [![Python](https://img.shields.io/badge/python-%E2%89%A53.10-3776ab)](pyproject.toml)
+[![Glama](https://glama.ai/mcp/servers/snickersoid/alparta-mcp/badges/score.svg)](https://glama.ai/mcp/servers/snickersoid/alparta-mcp)
 [![REST API](https://img.shields.io/badge/REST%20API-alparta--api-6ba539)](https://github.com/snickersoid/alparta-api)
 
 MCP server for [ALPARTA](https://alparta.com) auto-parts data, for AI agents (Claude, Cursor, VS Code, ChatGPT API and others): search parts by number, OEM and aftermarket crosses, part-to-vehicle fitment, vehicle search, brands, VIN decoding. All data comes from ALPARTA.
 
 ![ALPARTA demo](docs/assets/demo.gif)
+
+A real session: Claude Code CLI calling the ALPARTA MCP tools (output trimmed, key masked):
+
+![Claude Code calling search_parts and get_crosses](docs/assets/mcp-session.png)
 
 ## Quickstart (one minute)
 

@@ -10,7 +10,7 @@ import httpx
 from urllib.parse import quote
 
 API_BASE = os.environ.get("ALPARTA_API_BASE", "https://api.alparta.com/v1").rstrip("/")
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 
 # key of the current request (HTTP mode: Authorization header; stdio: ALPARTA_API_KEY)
 API_KEY = contextvars.ContextVar("alparta_api_key", default=None)
