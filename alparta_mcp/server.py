@@ -20,7 +20,7 @@ INSTRUCTIONS = (
     "get_usage покажет остаток."
 )
 
-_args = os.environ.get("ALPARTA_MCP_HOSTS", "mcp.alparta.com,mcp.alparta.com:443,127.0.0.1:*,localhost:*").split(",")
+_args = os.environ.get("ALPARTA_MCP_HOSTS", "mcp.alparta.com,mcp.alparta.com:443,mcp.alparta.ru,mcp.alparta.ru:443,127.0.0.1:*,localhost:*").split(",")
 mcp = FastMCP(
     "alparta", instructions=INSTRUCTIONS, host="127.0.0.1",
     port=int(os.environ.get("ALPARTA_MCP_PORT", "3520")), streamable_http_path="/mcp",
