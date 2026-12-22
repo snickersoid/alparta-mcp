@@ -7,6 +7,8 @@
 [![Python](https://img.shields.io/badge/python-%E2%89%A53.10-3776ab)](pyproject.toml)
 [![Glama](https://glama.ai/mcp/servers/snickersoid/alparta-mcp/badges/score.svg)](https://glama.ai/mcp/servers/snickersoid/alparta-mcp)
 [![REST API](https://img.shields.io/badge/REST%20API-alparta--api-6ba539)](https://github.com/snickersoid/alparta-api)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-snickersoid-alparta-mcp-1d49d2e8/badge.svg)](https://www.tensorblock.co/mcp/servers/github-snickersoid-alparta-mcp-1d49d2e8)
+
 
 MCP server for [ALPARTA](https://alparta.com) auto-parts data, for AI agents (Claude, Cursor, VS Code, ChatGPT API and others): search parts by number, OEM and aftermarket crosses, part-to-vehicle fitment, vehicle search, brands, VIN decoding. All data comes from ALPARTA.
 
